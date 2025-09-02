@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+   
+
+    <!-- Main Content -->
+    <div class="container my-5">
+      <h2 class="text-center mb-4">Contact Us</h2>
+
+      <form id="contactForm">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="firstName" class="form-label">First Name</label>
+            <input type="text" id="firstName" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label for="lastName" class="form-label">Last Name</label>
+            <input type="text" id="lastName" class="form-control" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="text" id="phone" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label for="subject" class="form-label">Subject</label>
+          <input type="text" id="subject" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label for="message" class="form-label">Message</label>
+          <textarea id="message" class="form-control" rows="4"></textarea>
+        </div>
+        <div id="errorMessages" class="alert alert-danger d-none"></div>
+        <div id="successMessage" class="alert alert-success d-none">
+          Message sent successfully!
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+
+  
+    <script>
+      document.getElementById("contactForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const firstName = document.getElementById("firstName").value.trim();
+          const lastName = document.getElementById("lastName").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const phone = document.getElementById("phone").value.trim();
+          const subject = document.getElementById("subject").value.trim();
+          const message = document.getElementById("message").value.trim();
+
+          const missingFields = [];
+          const errorBox = document.getElementById("errorMessages");
+          const successBox = document.getElementById("successMessage");
+
+          errorBox.classList.add("d-none");
+          successBox.classList.add("d-none");
+
+          if (!firstName) missingFields.push("First Name");
+          if (!lastName) missingFields.push("Last Name");
+          if (!email) missingFields.push("Email");
+          if (!phone) missingFields.push("Phone Number");
+          if (!subject) missingFields.push("Subject");
+          if (!message) missingFields.push("Message");
+
+          if (phone && !/^\d{8}$/.test(phone)) {
+            missingFields.push("Phone Number must be exactly 8 digits");
+          }
+
+          if (missingFields.length > 0) {
+            errorBox.textContent = "Please fix: " + missingFields.join(", ");
+            errorBox.classList.remove("d-none");
+          } else {
+            successBox.classList.remove("d-none");
+            document.getElementById("contactForm").reset();
+          }
+        });
+
+        
+    </script>
+  </body>
+</html>
